@@ -35,14 +35,15 @@
   --color-dangertint: #fbe3de;
   --color-warntext: #9a3f17;
 
-  --font-display: "Fraunces", serif;
-  --font-body: "Manrope", sans-serif;
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   --radius-card: 14px;
 }
 
 html {
+  font-size: 106.25%;
   scroll-behavior: smooth;
 }
 
@@ -59,6 +60,7 @@ body {
     var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -152,7 +154,7 @@ body {
   }
   .state-card .tag {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -271,7 +273,7 @@ body {
   }
   .sbadge {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12.5px;
     padding: 5px 10px;
     border-radius: 100px;
     background: #f0f1f5;
@@ -355,7 +357,7 @@ body {
     left: 50%;
     transform: translateX(-50%);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--color-navy);
     background: rgba(255, 255, 255, 0.85);
@@ -551,7 +553,7 @@ body {
     right: 8px;
     background: rgba(0, 0, 0, 0.55);
     color: #fff;
-    font-size: 11px;
+    font-size: 12.5px;
     padding: 7px 9px;
     border-radius: 8px;
     line-height: 1.35;
@@ -666,7 +668,7 @@ body {
     padding-top: 6px;
   }
   .kiosk-clock-id {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--color-inksoft);
     margin-bottom: 2px;
   }
@@ -678,7 +680,7 @@ body {
     margin-bottom: 10px;
   }
   .kiosk-select {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--color-inksoft);
     margin-bottom: 10px;
   }
@@ -707,7 +709,7 @@ body {
     gap: 6px;
     color: var(--color-navy);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 600;
   }
 
