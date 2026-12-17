@@ -1,0 +1,199 @@
+---
+// Simulador de geocerca con pin arrastrable, tomado de
+// rankmi-geocerca-landing.html.
+---
+
+<div class="not-prose">
+  <div class="reveal inline-flex bg-panel border border-line rounded-full p-1 mb-10">
+    <button type="button" id="geo-btn-on" class="seg-btn active px-5 py-2 rounded-full text-sm font-bold">Con geocerca</button>
+    <button type="button" id="geo-btn-off" class="seg-btn px-5 py-2 rounded-full text-sm font-bold text-inksoft">Sin geocerca</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-12 items-start">
+    <div class="reveal flex flex-col items-center lg:items-start">
+      <div id="geo-map-frame" class="map-frame">
+        <div class="map-grid"></div>
+        <div class="map-road" style="top:32%; left:0; width:100%; height:8px;"></div>
+        <div class="map-road" style="top:0; left:62%; width:8px; height:100%;"></div>
+        <div id="geo-fence-ring" class="geofence-ring">
+          <div id="geo-fence-pulse" class="geofence-pulse" data-geofence-pulse></div>
+          <div class="fence-center"></div>
+        </div>
+        <div class="fence-label" id="geo-fence-label">Radio permitido · 150 m</div>
+        <div id="geo-pin" class="map-pin">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8z"
+              fill="#D5432C"
+            ></path>
+            <circle cx="12" cy="10" r="3.2" fill="white"></circle>
+          </svg>
+        </div>
+        <div id="geo-pin-shadow" class="pin-shadow"></div>
+      </div>
+      <p class="text-xs text-inksoft mt-3 text-center lg:text-left max-w-[420px]">
+        📍 El pin rojo representa tu ubicación actual. El círculo punteado es la geocerca configurada por tu empresa. Arrástralo o toca cualquier
+        punto del mapa.
+      </p>
+    </div>
+
+    <div class="reveal flex flex-col gap-6">
+      <div class="bg-panel border border-line rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs uppercase tracking-wider font-bold text-inksoft">Estado de ubicación</span>
+          <span id="geo-distance-txt" class="font-mono text-xs text-inksoft">— m del centro</span>
+        </div>
+        <div class="flex items-center gap-3 mb-1">
+          <span id="geo-status-dot" class="status-dot bg-blue"></span>
+          <b id="geo-status-txt" class="text-lg text-navy">Dentro del radio permitido</b>
+        </div>
+        <p id="geo-status-help" class="text-sm text-inksoft mt-1">Puedes marcar tu registro con normalidad.</p>
+      </div>
+
+      <div class="bg-navy rounded-2xl p-5 max-w-xs">
+        <div class="bg-white rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-[#8B978F] font-bold mb-2.5">Tipo de registro</div>
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <div class="w-9 h-9 rounded-[10px] bg-bluetint flex items-center justify-center text-lg">🚪</div>
+            <div>
+              <b class="block text-[14.5px]">Entrada</b>
+              <span id="geo-phone-sub" class="text-xs text-inksoft">Ubicación válida</span>
+            </div>
+          </div>
+          <button type="button" id="geo-mark-btn" class="action-btn !bg-blue">🕓 Marcar registro</button>
+          <p id="geo-block-msg" class="text-[12px] text-danger mt-2.5 text-center hidden">
+            ⚠️ Debes estar dentro del radio permitido para marcar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const mapFrame = document.getElementById("geo-map-frame")!;
+  const pin = document.getElementById("geo-pin")!;
+  const pinShadow = document.getElementById("geo-pin-shadow")!;
+  const fenceRing = document.getElementById("geo-fence-ring")!;
+  const fenceLabel = document.getElementById("geo-fence-label")!;
+  const statusDot = document.getElementById("geo-status-dot")!;
+  const statusTxt = document.getElementById("geo-status-txt")!;
+  const statusHelp = document.getElementById("geo-status-help")!;
+  const distanceTxt = document.getElementById("geo-distance-txt")!;
+  const markBtn = document.getElementById("geo-mark-btn") as HTMLButtonElement;
+  const blockMsg = document.getElementById("geo-block-msg")!;
+  const phoneSub = document.getElementById("geo-phone-sub")!;
+  const btnOn = document.getElementById("geo-btn-on")!;
+  const btnOff = document.getElementById("geo-btn-off")!;
+
+  const RADIUS_PX = 110; // la mitad del ancho de .geofence-ring (220px)
+  const RADIUS_M = 150;
+  let geofenceOn = true;
+  let dragging = false;
+
+  function frameCenter() {
+    const r = mapFrame.getBoundingClientRect();
+    return { x: r.width / 2, y: r.height / 2, rect: r };
+  }
+
+  function placePin(x: number, y: number) {
+    pin.style.left = x + "px";
+    pin.style.top = y + "px";
+    pinShadow.style.left = x + "px";
+    pinShadow.style.top = y + 4 + "px";
+    evaluate(x, y);
+  }
+
+  function evaluate(x: number, y: number) {
+    const c = frameCenter();
+    const dx = x - c.x;
+    const dy = y - c.y;
+    const distPx = Math.sqrt(dx * dx + dy * dy);
+    const distM = Math.round((distPx / RADIUS_PX) * RADIUS_M);
+    distanceTxt.textContent = distM + " m del centro";
+
+    const inside = distPx <= RADIUS_PX;
+    const allowed = !geofenceOn || inside;
+
+    if (allowed) {
+      statusDot.className = "status-dot bg-blue";
+      statusTxt.textContent = geofenceOn ? "Dentro del radio permitido" : "Marcaje sin restricción de ubicación";
+      statusTxt.className = "text-lg text-navy";
+      statusHelp.textContent = "Puedes marcar tu registro con normalidad.";
+      markBtn.disabled = false;
+      markBtn.style.opacity = "1";
+      blockMsg.classList.add("hidden");
+      phoneSub.textContent = "Ubicación válida";
+    } else {
+      statusDot.className = "status-dot bg-danger";
+      statusTxt.textContent = "Fuera del radio permitido";
+      statusTxt.className = "text-lg text-danger";
+      statusHelp.textContent = "Acércate al área definida por tu empresa para poder marcar.";
+      markBtn.disabled = true;
+      markBtn.style.opacity = "0.85";
+      blockMsg.classList.remove("hidden");
+      phoneSub.textContent = "Ubicación fuera de rango";
+    }
+  }
+
+  function clampToFrame(x: number, y: number) {
+    const c = frameCenter();
+    const pad = 14;
+    return {
+      x: Math.max(pad, Math.min(c.rect.width - pad, x)),
+      y: Math.max(pad, Math.min(c.rect.height - pad, y)),
+    };
+  }
+
+  function pointerPos(e: PointerEvent | MouseEvent) {
+    const r = mapFrame.getBoundingClientRect();
+    const cx = e.clientX - r.left;
+    const cy = e.clientY - r.top;
+    return clampToFrame(cx, cy);
+  }
+
+  pin.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    dragging = true;
+    window.getSelection()?.removeAllRanges();
+    document.body.style.userSelect = "none";
+    (pin as HTMLElement).setPointerCapture((e as PointerEvent).pointerId);
+  });
+  pin.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    e.preventDefault();
+    const p = pointerPos(e as PointerEvent);
+    placePin(p.x, p.y);
+  });
+  ["pointerup", "pointercancel"].forEach((ev) => {
+    pin.addEventListener(ev, () => {
+      dragging = false;
+      document.body.style.userSelect = "";
+    });
+  });
+  mapFrame.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("#geo-pin")) return;
+    const p = pointerPos(e as MouseEvent);
+    placePin(p.x, p.y);
+  });
+
+  function setMode(on: boolean) {
+    geofenceOn = on;
+    btnOn.classList.toggle("active", on);
+    btnOff.classList.toggle("active", !on);
+    btnOff.classList.toggle("text-inksoft", on);
+    btnOn.classList.toggle("text-inksoft", !on);
+    fenceRing.classList.toggle("off", !on);
+    fenceLabel.textContent = on ? "Radio permitido · 150 m" : "Geocerca desactivada";
+    (fenceLabel as HTMLElement).style.opacity = on ? "1" : "0.7";
+    const x = parseFloat(pin.style.left) || frameCenter().x;
+    const y = parseFloat(pin.style.top) || frameCenter().y;
+    evaluate(x, y);
+  }
+
+  btnOn.addEventListener("click", () => setMode(true));
+  btnOff.addEventListener("click", () => setMode(false));
+
+  const c = frameCenter();
+  placePin(c.x + 70, c.y - 40);
+</script>

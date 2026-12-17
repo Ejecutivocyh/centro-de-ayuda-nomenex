@@ -1,0 +1,107 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import StepRow from "../../components/ui/StepRow.astro";
+import TwoStateCard from "../../components/ui/TwoStateCard.astro";
+import Callout from "../../components/ui/Callout.astro";
+import TipCard from "../../components/ui/TipCard.astro";
+import EnrolamientoSimulator from "../../components/sections/EnrolamientoSimulator.astro";
+
+const sections = [
+  { id: "dominio", label: "Dominio de empresa" },
+  { id: "sesion", label: "Inicia sesión" },
+  { id: "pantalla", label: "Pantalla principal" },
+  { id: "perfil", label: "Entra a tu perfil" },
+  { id: "simulador", label: "Toma tus fotos" },
+  { id: "validacion", label: "Espera la validación" },
+  { id: "kiosko", label: "Marca en tu kiosko" },
+  { id: "tips", label: "Recomendaciones" },
+];
+---
+
+<ArticleLayout
+  slug="enrolamiento-facial"
+  sections={sections}
+  eyebrow="Guía de enrolamiento facial"
+  heroTitle="Registra tu rostro una sola vez y marca sin complicaciones."
+  heroDescription="Antes de poder marcar tu asistencia en el kiosko asignado, la app necesita reconocer tu rostro. Esta guía te lleva paso a paso: desde iniciar sesión hasta que un administrador valide tus fotos."
+  stamps={["⏱️ 5 min aprox.", "📸 2 fotos de tu rostro", "✅ Validación por un admin"]}
+>
+  <section id="dominio" class="scroll-mt-24 pb-14">
+    <SectionHeading num="01" title="Ingresa el dominio de tu empresa" />
+    <p class="text-inksoft max-w-2xl mb-5 text-[15px] leading-relaxed">
+      Abre la app de Rankmi. En la primera pantalla escribe el subdominio que te compartió tu empresa (sin espacios ni mayúsculas) y toca
+      <b class="text-ink">Continuar</b>.
+    </p>
+    <div class="field-demo mb-5">🏢 miempresa.rankmi.com</div>
+    <Callout icon="💡">
+      <b>Nota técnica:</b> el subdominio identifica a tu empresa dentro de Rankmi — es el mismo para todos tus compañeros, solo cambia el usuario y la
+      contraseña de cada quien.
+    </Callout>
+  </section>
+
+  <section id="sesion" class="scroll-mt-24 pb-14">
+    <SectionHeading num="02" title="Inicia sesión con tus credenciales" description="Usa el correo y la contraseña que te compartió tu empresa por correo electrónico (o inicia con Google si tu empresa lo tiene habilitado)." />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <TwoStateCard tone="ok" tag="Recomendado" title="Revisa tu bandeja de entrada y spam">
+        Las credenciales llegan desde un correo de Rankmi o de tu administrador de RRHH. Guárdalas en un lugar seguro.
+      </TwoStateCard>
+      <TwoStateCard tone="warn" tag="Si no te llegó" title='No actives "¿Olvidaste tu contraseña?" sin más'>
+        Primero confirma con tu administrador que ya te dieron de alta en el sistema; de lo contrario el correo de recuperación no llegará.
+      </TwoStateCard>
+    </div>
+  </section>
+
+  <section id="pantalla" class="scroll-mt-24 pb-14">
+    <SectionHeading num="03" title="Revisa la pantalla principal" description="Al entrar verás tu panel de Marcas. Es normal que todavía no puedas marcar desde aquí — eso se habilita hasta terminar el enrolamiento." />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <TwoStateCard tone="warn" tag="Es normal" title={'"Sin marcas para hoy"'}>
+        Si ves este mensaje y no hay botón de marcaje, continúa con el enrolamiento: es el siguiente paso, no un error.
+      </TwoStateCard>
+      <TwoStateCard tone="ok" tag="Después del enrolamiento" title="Botón de marcaje visible">
+        Una vez validado tu rostro, este panel mostrará tu botón para marcar directamente desde el kiosko asignado.
+      </TwoStateCard>
+    </div>
+  </section>
+
+  <section id="perfil" class="scroll-mt-24 pb-14">
+    <SectionHeading num="04" title="Entra a tu perfil" />
+    <p class="text-inksoft max-w-2xl mb-2 text-[15px] leading-relaxed">
+      En la barra inferior, toca el ícono <b class="text-ink">Usuario</b>. Ahí encontrarás tus datos personales y la sección de <b class="text-ink">Enrolamiento</b>.
+    </p>
+    <StepRow num="👤" title="Usuario → Enrolamiento">
+      Toca la tarjeta "Enrolamiento — Gestiona tus fotos de reconocimiento facial" para comenzar.
+    </StepRow>
+  </section>
+
+  <section id="simulador" class="scroll-mt-24 pb-14">
+    <SectionHeading
+      num="05"
+      title="Toma tus fotos de enrolamiento"
+      description={`La app te pedirá 2 fotos de tu rostro. Sigue la instrucción que aparece en pantalla para cada una. Pruébalo abajo antes de hacerlo en tu teléfono real.`}
+    />
+    <EnrolamientoSimulator />
+  </section>
+
+  <section id="validacion" class="scroll-mt-24 pb-14">
+    <SectionHeading num="06" title="Espera la validación" description="Tus fotos quedan pendientes de revisión. Un administrador de tu empresa (o del equipo de soporte Nomenex) las valida manualmente para confirmar que el reconocimiento facial quedó correcto." />
+    <Callout icon="⏳">
+      <b>¿Cuánto tarda?</b> Depende de tu empresa, pero normalmente es el mismo día. Si pasan más de 24 horas y tu botón de marcaje sigue sin aparecer,
+      contacta a tu administrador o a soporte Nomenex.
+    </Callout>
+  </section>
+
+  <section id="kiosko" class="scroll-mt-24 pb-14">
+    <SectionHeading num="07" title="Ya puedes marcar en tu kiosko" description="Una vez validado tu rostro, acércate al kiosko asignado por tu empresa (el dispositivo con “Modo Kiosko” activo) y tu reconocimiento facial quedará habilitado para registrar tu entrada, comida y salida." />
+  </section>
+
+  <section id="tips" class="scroll-mt-24">
+    <SectionHeading num="08" title="Recomendaciones para la foto" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <TipCard icon="💡" title="Buena iluminación">Usa luz natural o un lugar bien iluminado. Evita tener una ventana o luz fuerte justo detrás de ti.</TipCard>
+      <TipCard icon="🚫" title="Sin cubrebocas ni lentes oscuros">El rostro debe verse completo. Lentes graduados normales están bien.</TipCard>
+      <TipCard icon="😐" title="Expresión neutral">Mira directo a la cámara, sin sonreír ni inclinar la cabeza, salvo que la app te pida lo contrario.</TipCard>
+      <TipCard icon="🖼️" title="Fondo simple">Un fondo liso ayuda a que el sistema detecte tu rostro más rápido y con mayor precisión.</TipCard>
+    </div>
+  </section>
+</ArticleLayout>

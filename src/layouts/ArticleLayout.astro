@@ -1,0 +1,64 @@
+---
+import MainLayout from "./MainLayout.astro";
+import Breadcrumbs from "../components/layout/Breadcrumbs.astro";
+import Sidebar from "../components/layout/Sidebar.astro";
+import Feedback from "../components/ui/Feedback.astro";
+import { getArticle, getCategory, categoryHref } from "../data/help-content";
+
+interface SectionLink {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  slug: string;
+  sections: SectionLink[];
+  eyebrow: string;
+  heroTitle: string;
+  heroDescription: string;
+  stamps?: string[];
+}
+
+const { slug, sections, eyebrow, heroTitle, heroDescription, stamps = [] } = Astro.props;
+const article = getArticle(slug);
+if (!article) throw new Error(`Artículo no encontrado en help-content.ts: ${slug}`);
+const category = getCategory(article.categorySlug);
+---
+
+<MainLayout title={article.title} description={article.excerpt}>
+  <div class="max-w-6xl mx-auto px-6 pt-10">
+    <Breadcrumbs
+      items={[
+        { label: category?.title ?? "", href: category ? categoryHref(category) : undefined },
+        { label: article.title },
+      ]}
+    />
+  </div>
+
+  <header class="relative max-w-6xl mx-auto px-6 pb-16">
+    <div class="fade inline-flex items-center gap-2 font-mono text-[11.5px] tracking-[0.14em] uppercase text-navy bg-bluetint px-3 py-1.5 rounded-full font-medium">
+      <span class="w-1.5 h-1.5 rounded-full bg-blue inline-block"></span>{eyebrow}
+    </div>
+    <h1 class="font-display font-semibold text-[9vw] leading-[1.05] sm:text-[40px] mt-5 text-navy tracking-tight max-w-3xl">
+      {heroTitle}
+    </h1>
+    <p class="fade text-[17px] text-inksoft max-w-2xl mt-6 leading-relaxed">{heroDescription}</p>
+    {
+      stamps.length > 0 && (
+        <div class="fade flex flex-wrap gap-3 mt-7">
+          {stamps.map((s) => (
+            <div class="flex items-center gap-2 bg-panel border border-line rounded-full px-4 py-2 text-sm font-semibold">{s}</div>
+          ))}
+        </div>
+      )
+    }
+  </header>
+
+  <div class="max-w-6xl mx-auto px-6 pb-24 flex gap-14">
+    <Sidebar sections={sections} categorySlug={article.categorySlug} currentSlug={article.slug} />
+    <div class="min-w-0 flex-1">
+      <slot />
+      <Feedback slug={article.slug} />
+    </div>
+  </div>
+</MainLayout>

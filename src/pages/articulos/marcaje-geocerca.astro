@@ -1,0 +1,92 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import TipCard from "../../components/ui/TipCard.astro";
+import GeofenceSimulator from "../../components/sections/GeofenceSimulator.astro";
+
+const sections = [
+  { id: "que-es", label: "¿Qué es una geocerca?" },
+  { id: "simulador", label: "Simulador" },
+  { id: "comparativa", label: "Con y sin geocerca" },
+  { id: "tips", label: "Recomendaciones" },
+];
+---
+
+<ArticleLayout
+  slug="marcaje-geocerca"
+  sections={sections}
+  eyebrow="Guía interactiva · Marcaje por ubicación"
+  heroTitle="Marca tu asistencia solo donde debes marcarla."
+  heroDescription="Algunas empresas activan una geocerca: un radio alrededor de tu lugar de trabajo dentro del cual la app valida tu ubicación antes de dejarte marcar. Arrastra el pin en el mapa y descubre qué pasa dentro y fuera del radio, con y sin geocerca activada."
+  stamps={["📍 Validación por GPS", "🎯 Radio configurable", "🖱️ Arrastra y prueba"]}
+>
+  <section id="que-es" class="scroll-mt-24 pb-16">
+    <SectionHeading
+      num="01"
+      title="¿Qué es una geocerca?"
+      description="Es un límite virtual con forma de círculo que tu empresa dibuja alrededor de una dirección (oficina, planta, sucursal). Cuando la geocerca está activa, la app compara tu ubicación GPS con ese radio antes de habilitar el botón de marcaje."
+    />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="help-card reveal-card p-7">
+        <span class="text-2xl block mb-3">🏢</span>
+        <b class="block text-[15px] mb-1.5">1. Se define un centro</b>
+        <span class="text-sm text-inksoft leading-relaxed">RRHH ubica el centro de la geocerca en la dirección del lugar de trabajo y le asigna un radio en metros.</span>
+      </div>
+      <div class="help-card reveal-card p-7">
+        <span class="text-2xl block mb-3">📡</span>
+        <b class="block text-[15px] mb-1.5">2. La app valida tu GPS</b>
+        <span class="text-sm text-inksoft leading-relaxed">Al tocar "Marcar registro", la app mide tu distancia real hasta ese centro usando la ubicación del teléfono.</span>
+      </div>
+      <div class="help-card reveal-card p-7">
+        <span class="text-2xl block mb-3">🚦</span>
+        <b class="block text-[15px] mb-1.5">3. Se permite o se bloquea</b>
+        <span class="text-sm text-inksoft leading-relaxed">Dentro del radio, el registro se guarda con normalidad. Fuera del radio, la app avisa y no deja continuar.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulador" class="scroll-mt-24 pb-16">
+    <SectionHeading num="02" title="Simulador de geocerca" description="Arrastra el pin dentro y fuera del círculo azul, y cambia entre los dos modos para ver cómo reacciona el marcaje." />
+    <GeofenceSimulator />
+  </section>
+
+  <section id="comparativa" class="scroll-mt-24 pb-16">
+    <SectionHeading num="03" title="Con geocerca vs. sin geocerca" description="La configuración depende de cada empresa. Así cambia la experiencia de marcaje en cada caso:" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="reveal-card bg-panel border-2 border-blue rounded-2xl p-7">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-xl">🎯</span>
+          <b class="text-[16px] text-navy">Con geocerca</b>
+        </div>
+        <ul class="space-y-3 text-sm text-inksoft">
+          <li class="flex gap-2"><span class="text-blue">✓</span> El registro solo se guarda si estás dentro del radio definido.</li>
+          <li class="flex gap-2"><span class="text-blue">✓</span> La app te pedirá permiso de ubicación para poder validar.</li>
+          <li class="flex gap-2"><span class="text-blue">✓</span> Si estás fuera, verás un aviso y el botón quedará bloqueado.</li>
+          <li class="flex gap-2"><span class="text-blue">✓</span> Útil para puestos con un lugar de trabajo fijo (oficina, planta, tienda).</li>
+        </ul>
+      </div>
+      <div class="reveal-card bg-panel border border-line rounded-2xl p-7">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-xl">🌍</span>
+          <b class="text-[16px] text-navy">Sin geocerca</b>
+        </div>
+        <ul class="space-y-3 text-sm text-inksoft">
+          <li class="flex gap-2"><span class="text-inksoft">•</span> Puedes marcar desde cualquier ubicación en la que tengas señal.</li>
+          <li class="flex gap-2"><span class="text-inksoft">•</span> No se compara tu posición contra ningún radio.</li>
+          <li class="flex gap-2"><span class="text-inksoft">•</span> Tu ubicación puede seguir quedando registrada como referencia, aunque no bloquee el marcaje.</li>
+          <li class="flex gap-2"><span class="text-inksoft">•</span> Común en roles con movilidad, trabajo remoto o en terreno.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips" class="scroll-mt-24">
+    <SectionHeading num="04" title="Recomendaciones" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <TipCard icon="📍" title="Activa la ubicación del teléfono">El GPS debe estar encendido y con permisos otorgados a la app de Rankmi para que la geocerca pueda validar tu posición.</TipCard>
+      <TipCard icon="📶" title="Verifica tu señal">Una señal débil de GPS o datos móviles puede mostrar una ubicación imprecisa y bloquear el marcaje aunque estés dentro del radio.</TipCard>
+      <TipCard icon="🏢" title="Consulta el radio con RRHH">Si el marcaje se bloquea estando en tu lugar de trabajo, avisa a Recursos Humanos: el radio configurado podría necesitar un ajuste.</TipCard>
+      <TipCard icon="🔋" title="Evita el modo ahorro de batería">Algunos modos de ahorro de energía limitan el GPS en segundo plano, lo que puede afectar la precisión de la validación.</TipCard>
+    </div>
+  </section>
+</ArticleLayout>

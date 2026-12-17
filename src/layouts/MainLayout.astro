@@ -1,0 +1,60 @@
+---
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/images/nomenex-logo.png" />
+    <title>{title} · Centro de Ayuda Nomenex</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${title} · Centro de Ayuda Nomenex`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL("/images/nomenex-logo.png", Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="font-body text-ink">
+    <Header />
+    <main class="pt-20">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { initSearch } from "../scripts/search";
+      import { initMobileMenu, initSearchOverlay, initActiveSection, initAccordion, initFeedback } from "../scripts/navigation";
+      import { initScrollAnimations } from "../scripts/animations";
+
+      initSearch(document);
+      initMobileMenu(document);
+      initSearchOverlay(document);
+      initActiveSection(document);
+      initAccordion(document);
+      initFeedback(document);
+      initScrollAnimations(document);
+    </script>
+  </body>
+</html>

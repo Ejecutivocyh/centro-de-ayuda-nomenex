@@ -1,0 +1,56 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Breadcrumbs from "../components/layout/Breadcrumbs.astro";
+import { Mail, Clock, FileQuestionMark } from "@lucide/astro";
+---
+
+<MainLayout
+  title="Contacto y soporte"
+  description="¿No encontraste lo que buscabas en el Centro de Ayuda? Contacta al equipo de soporte técnico de Nomenex."
+>
+  <div class="max-w-4xl mx-auto px-6 pt-10">
+    <Breadcrumbs items={[{ label: "Contacto y soporte" }]} />
+  </div>
+
+  <header class="max-w-4xl mx-auto px-6 pb-12">
+    <h1 class="font-display font-semibold text-4xl text-navy mb-3">Contacto y soporte</h1>
+    <p class="text-inksoft max-w-2xl text-[16px] leading-relaxed">
+      Si después de revisar las guías sigues con dudas, el equipo de soporte técnico de Nomenex puede ayudarte directamente con tu caso.
+    </p>
+  </header>
+
+  <section class="max-w-4xl mx-auto px-6 pb-24 grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div class="help-card p-7">
+      <div class="w-11 h-11 rounded-xl bg-bluetint text-navy flex items-center justify-center mb-4">
+        <Mail size={20} />
+      </div>
+      <b class="font-display font-semibold text-[17px] text-navy block mb-1.5">Correo de soporte</b>
+      <p class="text-[14px] text-inksoft leading-relaxed mb-3">
+        Escríbenos indicando el nombre de tu empresa, el dominio de Rankmi y una descripción breve de tu problema.
+      </p>
+      <a href="mailto:soporte@nomenex.com" class="text-navy font-bold text-sm underline underline-offset-2">soporte@nomenex.com</a>
+    </div>
+
+    <div class="help-card p-7">
+      <div class="w-11 h-11 rounded-xl bg-claytint text-clay flex items-center justify-center mb-4">
+        <Clock size={20} />
+      </div>
+      <b class="font-display font-semibold text-[17px] text-navy block mb-1.5">Tiempo de respuesta</b>
+      <p class="text-[14px] text-inksoft leading-relaxed">
+        La mayoría de los casos (validación de enrolamiento, emparejamiento de kioscos, ajustes de geocerca) se resuelven el mismo día hábil.
+      </p>
+    </div>
+
+    <div class="help-card p-7 sm:col-span-2">
+      <div class="w-11 h-11 rounded-xl bg-oktint text-ok flex items-center justify-center mb-4">
+        <FileQuestionMark size={20} />
+      </div>
+      <b class="font-display font-semibold text-[17px] text-navy block mb-1.5">Antes de escribirnos</b>
+      <p class="text-[14px] text-inksoft leading-relaxed">
+        Revisa primero el artículo correspondiente a tu duda — la mayoría de los casos (rostro no validado, kiosko que no empareja, marcaje bloqueado por
+        geocerca) ya están cubiertos con una solución paso a paso en este Centro de Ayuda.
+      </p>
+      <a href="/" class="inline-block mt-4 text-navy font-bold text-sm underline underline-offset-2">Volver al inicio y buscar un artículo</a>
+    </div>
+  </section>
+</MainLayout>

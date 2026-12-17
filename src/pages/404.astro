@@ -1,0 +1,16 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import SearchBar from "../components/ui/SearchBar.astro";
+---
+
+<MainLayout title="Página no encontrada" description="La página que buscas no existe en el Centro de Ayuda Nomenex.">
+  <section class="max-w-xl mx-auto px-6 pt-24 pb-28 text-center">
+    <span class="font-mono text-clay font-bold text-sm tracking-widest">ERROR 404</span>
+    <h1 class="font-display font-semibold text-3xl text-navy mt-3 mb-4">No encontramos esa página</h1>
+    <p class="text-inksoft mb-8">Puede que el enlace esté roto o la página se haya movido. Prueba buscando lo que necesitas:</p>
+    <div class="text-left">
+      <SearchBar placeholder="Busca un artículo…" />
+    </div>
+    <a href="/" class="inline-block mt-8 text-navy font-bold text-sm underline underline-offset-2">Volver al inicio</a>
+  </section>
+</MainLayout>

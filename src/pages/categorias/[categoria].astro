@@ -1,0 +1,36 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Breadcrumbs from "../../components/layout/Breadcrumbs.astro";
+import HelpCard from "../../components/ui/HelpCard.astro";
+import { CATEGORIES, getArticlesByCategory, getCategory, articleHref } from "../../data/help-content";
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { categoria: c.slug } }));
+}
+
+const { categoria } = Astro.params;
+const category = getCategory(categoria!);
+if (!category) throw new Error(`Categoría no encontrada: ${categoria}`);
+const articles = getArticlesByCategory(category.slug);
+---
+
+<MainLayout title={category.title} description={category.description}>
+  <div class="max-w-6xl mx-auto px-6 pt-10">
+    <Breadcrumbs items={[{ label: category.title }]} />
+  </div>
+
+  <header class="max-w-6xl mx-auto px-6 pb-14">
+    <h1 class="font-display font-semibold text-4xl text-navy mb-3">{category.title}</h1>
+    <p class="text-inksoft max-w-2xl text-[16px] leading-relaxed">{category.description}</p>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 pb-24">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {
+        articles.map((a) => (
+          <HelpCard href={articleHref(a)} title={a.title} description={a.excerpt} icon={a.icon} readTime={a.readTime} />
+        ))
+      }
+    </div>
+  </section>
+</MainLayout>

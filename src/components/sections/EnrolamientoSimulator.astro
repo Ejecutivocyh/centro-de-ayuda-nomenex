@@ -1,0 +1,128 @@
+---
+// Simulador de enrolamiento facial — réplica funcional (no una captura)
+// del flujo de 2 fotos + validación por administrador, tomado de
+// manual-enrolamiento-facial.html.
+---
+
+<div class="sim-wrap not-prose">
+  <div class="phone-shell" data-phone-entrance>
+    <div class="phone-glass">
+      <div class="h-5 flex items-center justify-center"><div class="phone-notch-bar"></div></div>
+      <div class="phone-top"><b id="enr-phone-title" class="text-[13px] text-navy">Enrolamiento (1/2)</b></div>
+      <div class="cam-frame">
+        <div class="cam-hint" id="enr-cam-hint">Foto 1 de 2 — Mira al frente con expresión neutral</div>
+        <div class="face-oval" id="enr-face-icon">🙂</div>
+      </div>
+      <div class="cam-footer">
+        <button type="button" class="action-btn" id="enr-snap-btn">📷 Tomar foto</button>
+        <div class="phone-progress" id="enr-phone-progress">Paso 1 de 4</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="status-track" id="enr-status-list"></div>
+    <div class="sim-foot">
+      <button type="button" class="ghost-btn" id="enr-admin-btn" disabled>🛡️ Simular validación del administrador</button>
+      <button type="button" class="reset-link" id="enr-reset-btn">↺ Reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bumpScale } from "../../scripts/animations";
+
+  const steps = [
+    { label: "Foto 1 de 2 — rostro de frente", hint: "Foto 1 de 2 — Mira al frente con expresión neutral", icon: "🙂" },
+    { label: "Foto 2 de 2 — ligero giro", hint: "Foto 2 de 2 — Gira el rostro ligeramente a la izquierda", icon: "🙂" },
+  ];
+  const track = [
+    { name: "Foto 1 de 2 capturada", doneMeta: "Lista", pendingMeta: 'Toca "Tomar foto" en el teléfono' },
+    { name: "Foto 2 de 2 capturada", doneMeta: "Lista", pendingMeta: "Sigue la instrucción en pantalla" },
+    { name: "Enviado a validación", doneMeta: "Pendiente de un administrador", pendingMeta: "Se envía automáticamente al terminar" },
+    { name: "Rostro validado", doneMeta: "Ya puedes marcar en tu kiosko", pendingMeta: "Un admin confirma tus fotos" },
+  ];
+
+  let photoIdx = 0;
+  let submitted = false;
+  let validated = false;
+
+  const snapBtn = document.getElementById("enr-snap-btn") as HTMLButtonElement;
+  const camHint = document.getElementById("enr-cam-hint")!;
+  const faceIcon = document.getElementById("enr-face-icon")!;
+  const phoneTitle = document.getElementById("enr-phone-title")!;
+  const phoneProgress = document.getElementById("enr-phone-progress")!;
+  const adminBtn = document.getElementById("enr-admin-btn") as HTMLButtonElement;
+  const resetBtn = document.getElementById("enr-reset-btn")!;
+  const phoneShell = document.querySelector("[data-phone-entrance]");
+  const list = document.getElementById("enr-status-list")!;
+
+  function render() {
+    if (validated) {
+      phoneTitle.textContent = "Enrolamiento";
+      camHint.textContent = "Rostro validado ✅";
+      faceIcon.textContent = "✅";
+      snapBtn.disabled = true;
+      snapBtn.textContent = "✓ Enrolamiento completo";
+      phoneProgress.textContent = "Ya puedes marcar en tu kiosko asignado";
+    } else if (submitted) {
+      phoneTitle.textContent = "Enrolamiento";
+      camHint.textContent = "Fotos enviadas — esperando validación";
+      faceIcon.textContent = "⏳";
+      snapBtn.disabled = true;
+      snapBtn.textContent = "⏳ Esperando validación";
+      phoneProgress.textContent = "Paso 3 de 4";
+    } else if (photoIdx < steps.length) {
+      const s = steps[photoIdx];
+      phoneTitle.textContent = `Enrolamiento (${photoIdx + 1}/2)`;
+      camHint.textContent = s.hint;
+      faceIcon.textContent = s.icon;
+      snapBtn.disabled = false;
+      snapBtn.textContent = "📷 Tomar foto";
+      phoneProgress.textContent = `Paso ${photoIdx + 1} de 4`;
+    }
+
+    adminBtn.disabled = !submitted || validated;
+
+    list.innerHTML = "";
+    const states = [photoIdx > 0 || submitted || validated, photoIdx > 1 || submitted || validated, submitted || validated, validated];
+    track.forEach((t, i) => {
+      const isDone = states[i];
+      const isCurrent = !isDone && (i === 0 || states[i - 1]);
+      const meta = isDone ? t.doneMeta : t.pendingMeta;
+      const badge = isDone ? "Hecho" : isCurrent ? "Ahora" : "Pendiente";
+      const row = document.createElement("div");
+      row.className = "sitem" + (isDone ? " done" : isCurrent ? " current" : "");
+      row.innerHTML = `
+        <div class="sicon">${isDone ? "✓" : i + 1}</div>
+        <div><div class="sname font-bold text-[14px]">${t.name}</div><div class="smeta text-[12.5px] text-inksoft mt-0.5">${meta}</div></div>
+        <div class="sbadge">${badge}</div>`;
+      list.appendChild(row);
+    });
+  }
+
+  snapBtn.addEventListener("click", () => {
+    if (photoIdx < steps.length) {
+      photoIdx++;
+      if (photoIdx === steps.length) submitted = true;
+      render();
+      bumpScale(phoneShell);
+    }
+  });
+
+  adminBtn.addEventListener("click", () => {
+    if (submitted && !validated) {
+      validated = true;
+      render();
+    }
+  });
+
+  resetBtn.addEventListener("click", () => {
+    photoIdx = 0;
+    submitted = false;
+    validated = false;
+    render();
+  });
+
+  render();
+</script>

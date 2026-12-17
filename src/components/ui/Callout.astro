@@ -1,0 +1,15 @@
+---
+interface Props {
+  icon?: string;
+  tone?: "info" | "warn";
+}
+
+const { icon = "💡", tone = "info" } = Astro.props;
+---
+
+<div class:list={["callout reveal", { warn: tone === "warn" }]}>
+  <span class="text-xl shrink-0">{icon}</span>
+  <p>
+    <slot />
+  </p>
+</div>

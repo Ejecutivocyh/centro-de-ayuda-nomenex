@@ -1,0 +1,79 @@
+---
+import { Search, Menu, X } from "@lucide/astro";
+import { CATEGORIES, categoryHref } from "../../data/help-content";
+import SearchBar from "../ui/SearchBar.astro";
+
+const { pathname } = Astro.url;
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-paper/80 border-b border-line">
+  <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2.5 shrink-0">
+      <img src="/images/nomenex-logo.png" alt="Nomenex" class="h-6 w-auto" width="250" height="58" />
+      <span class="hidden sm:block w-px h-5 bg-line"></span>
+      <span class="hidden sm:block font-mono text-[12px] tracking-wide font-semibold text-navy">Centro de Ayuda</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-inksoft">
+      {
+        CATEGORIES.map((c) => (
+          <a
+            href={categoryHref(c)}
+            class:list={["hover:text-navy transition-colors", { "text-navy": pathname.startsWith(categoryHref(c)) }]}
+          >
+            {c.title}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-search-open
+        class="flex items-center gap-2 text-sm font-semibold text-inksoft border border-line bg-panel rounded-full pl-3.5 pr-3 py-2 hover:border-blue hover:text-navy transition-colors"
+        aria-label="Buscar en el Centro de Ayuda"
+      >
+        <Search size={16} />
+        <span class="hidden sm:inline">Buscar</span>
+        <kbd class="hidden sm:inline font-mono text-[10px] text-inksoft/70 bg-paper border border-line rounded px-1.5 py-0.5 ml-1">/</kbd>
+      </button>
+
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-label="Abrir menú"
+        class="md:hidden flex items-center justify-center w-9 h-9 rounded-full border border-line bg-panel text-navy"
+      >
+        <Menu size={18} />
+      </button>
+    </div>
+  </div>
+
+  <nav data-menu-panel class="hidden md:hidden border-t border-line bg-paper px-6 py-4 flex flex-col gap-3">
+    {
+      CATEGORIES.map((c) => (
+        <a href={categoryHref(c)} class="text-sm font-semibold text-inksoft hover:text-navy py-1">
+          {c.title}
+        </a>
+      ))
+    }
+    <a href="/contacto/" class="text-sm font-semibold text-inksoft hover:text-navy py-1">Contacto y soporte</a>
+  </nav>
+</header>
+
+<!-- Overlay de búsqueda (una sola instancia global, se abre desde el botón de arriba) -->
+<div data-search-overlay class="hidden fixed inset-0 z-[60] bg-ink/40 backdrop-blur-sm p-4 sm:pt-28">
+  <div class="max-w-xl mx-auto bg-panel rounded-2xl border border-line shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-line">
+      <span class="text-xs font-bold uppercase tracking-wide text-inksoft">Buscar en el Centro de Ayuda</span>
+      <button type="button" data-search-close aria-label="Cerrar búsqueda" class="text-inksoft hover:text-navy">
+        <X size={18} />
+      </button>
+    </div>
+    <div class="p-4">
+      <SearchBar placeholder="Escribe: kiosko, geocerca, enrolamiento…" autofocus />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  tone: "ok" | "warn";
+  tag: string;
+  title: string;
+}
+
+const { tone, tag, title } = Astro.props;
+---
+
+<div class:list={["state-card reveal-card", tone]}>
+  <span class="tag">{tag}</span>
+  <b class="block text-[14.5px] mb-1">{title}</b>
+  <p class="text-[13px] text-inksoft leading-relaxed">
+    <slot />
+  </p>
+</div>

@@ -1,0 +1,50 @@
+---
+import { getArticlesByCategory, getCategory, articleHref } from "../../data/help-content";
+
+interface SectionLink {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  sections: SectionLink[];
+  categorySlug: string;
+  currentSlug: string;
+}
+
+const { sections, categorySlug, currentSlug } = Astro.props;
+const category = getCategory(categorySlug);
+const siblings = getArticlesByCategory(categorySlug).filter((a) => a.slug !== currentSlug);
+---
+
+<aside class="hidden lg:block sticky top-24 self-start w-64 shrink-0">
+  <div class="mb-8">
+    <p class="font-mono text-[11px] uppercase tracking-wider text-inksoft/70 font-semibold mb-3">En este artículo</p>
+    <nav class="flex flex-col gap-2.5 border-l border-line pl-4">
+      {
+        sections.map((s) => (
+          <a data-section-link href={`#${s.id}`} class="text-[13.5px] text-inksoft hover:text-navy transition-colors">
+            {s.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  {
+    siblings.length > 0 && category && (
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-wider text-inksoft/70 font-semibold mb-3">
+          Más de {category.title}
+        </p>
+        <nav class="flex flex-col gap-2.5">
+          {siblings.map((a) => (
+            <a href={articleHref(a)} class="text-[13.5px] font-semibold text-ink hover:text-navy transition-colors">
+              {a.title}
+            </a>
+          ))}
+        </nav>
+      </div>
+    )
+  }
+</aside>

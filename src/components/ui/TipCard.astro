@@ -1,0 +1,16 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+}
+
+const { icon, title } = Astro.props;
+---
+
+<div class="tip-card reveal-card">
+  <span class="text-lg block mb-2">{icon}</span>
+  <b class="text-[14px] block mb-1">{title}</b>
+  <p class="text-[13.5px] text-inksoft leading-relaxed">
+    <slot />
+  </p>
+</div>

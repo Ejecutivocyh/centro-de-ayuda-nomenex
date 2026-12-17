@@ -1,0 +1,18 @@
+---
+interface Props {
+  num?: string;
+  title: string;
+  description?: string;
+  class?: string;
+}
+
+const { num, title, description, class: className } = Astro.props;
+---
+
+<div class:list={["reveal mb-10", className]}>
+  <div class="flex items-baseline gap-4 mb-3">
+    {num && <span class="font-mono text-[13px] font-semibold text-clay">{num}</span>}
+    <h2 class="font-display font-semibold text-3xl text-navy">{title}</h2>
+  </div>
+  {description && <p class="text-inksoft max-w-2xl">{description}</p>}
+</div>

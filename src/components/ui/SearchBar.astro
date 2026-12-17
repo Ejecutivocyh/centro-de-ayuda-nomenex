@@ -1,0 +1,42 @@
+---
+import { Search, Inbox } from "@lucide/astro";
+
+interface Props {
+  placeholder?: string;
+  autofocus?: boolean;
+  size?: "md" | "lg";
+}
+
+const { placeholder = "Busca un artículo…", autofocus = false, size = "md" } = Astro.props;
+const inputSize = size === "lg" ? "py-4 pl-12 text-[15px]" : "py-3 pl-11 text-sm";
+---
+
+<div data-searchbar class="relative">
+  <div class="relative">
+    <Search size={size === "lg" ? 20 : 17} class="absolute left-4 top-1/2 -translate-y-1/2 text-inksoft pointer-events-none" />
+    <input
+      type="text"
+      inputmode="search"
+      autocomplete="off"
+      spellcheck="false"
+      autofocus={autofocus}
+      data-search-input
+      placeholder={placeholder}
+      class={`w-full ${inputSize} rounded-xl border border-line bg-paper focus:bg-panel focus:border-blue focus:ring-4 focus:ring-bluetint outline-none transition-all text-ink placeholder:text-inksoft/70`}
+    />
+  </div>
+
+  <p data-search-hint class="mt-2 text-xs text-inksoft">
+    Prueba con "kiosko", "geocerca", "rostro" o "contraseña".
+  </p>
+
+  <div data-search-results class="hidden mt-2 flex flex-col gap-0.5 max-h-80 overflow-y-auto"></div>
+
+  <div data-search-empty class="hidden mt-4 flex items-start gap-3 text-sm text-inksoft bg-paper border border-line rounded-xl p-4">
+    <Inbox size={18} class="shrink-0 mt-0.5 text-inksoft" />
+    <span>
+      No encontramos artículos para esa búsqueda. Intenta con otra palabra o{" "}
+      <a href="/contacto/" class="text-navy font-semibold underline underline-offset-2">contacta a soporte</a>.
+    </span>
+  </div>
+</div>

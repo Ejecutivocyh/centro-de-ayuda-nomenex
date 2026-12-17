@@ -1,0 +1,120 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import SearchBar from "../components/ui/SearchBar.astro";
+import HelpCard from "../components/ui/HelpCard.astro";
+import Accordion from "../components/ui/Accordion.astro";
+import { Mail, LifeBuoy } from "@lucide/astro";
+import { CATEGORIES, ARTICLES, getPopularArticles, categoryHref, articleHref } from "../data/help-content";
+import * as icons from "@lucide/astro";
+
+const popular = getPopularArticles();
+
+const faqs = [
+  {
+    question: "¿Qué app debo usar: Rankmi o Asistencia Rankmi?",
+    answer:
+      'Usa "Rankmi" (la app normal) para iniciar sesión, enrolar tu rostro y revisar tu información personal. "Asistencia Rankmi" en Modo Kiosko es exclusiva del dispositivo fijo que tu empresa deja como punto de marcaje — no es para uso personal.',
+  },
+  {
+    question: "No me aparece el botón de marcaje, ¿qué hago?",
+    answer:
+      'Es normal mientras no hayas completado el enrolamiento facial o tu administrador aún no valida tus fotos. Revisa el artículo "Registra tu rostro correctamente" en la categoría Reconocimiento facial.',
+  },
+  {
+    question: "¿Qué pasa si mi empresa no usa geocerca?",
+    answer:
+      "Puedes marcar desde cualquier ubicación en la que tengas señal; la app no compara tu posición contra ningún radio. Si tu empresa sí la activó, revisa la guía de marcaje con geocerca.",
+  },
+  {
+    question: "¿Cada cuánto debo emparejar un kiosko?",
+    answer:
+      "Una sola vez por dispositivo. El emparejamiento es permanente mientras no se cierre sesión o se restablezca la app — no es necesario repetirlo cada día.",
+  },
+];
+---
+
+<MainLayout
+  title="Inicio"
+  description="Centro de Ayuda Nomenex: guías interactivas para registrar tu jornada, enrolar tu rostro, emparejar kioscos y entender el marcaje con geocerca en la app Rankmi."
+>
+  <header class="relative max-w-6xl mx-auto px-6 pt-16 pb-16 text-center">
+    <div class="fade inline-flex items-center gap-2 font-mono text-[11.5px] tracking-[0.14em] uppercase text-navy bg-bluetint px-3 py-1.5 rounded-full font-medium">
+      <span class="w-1.5 h-1.5 rounded-full bg-blue inline-block"></span>Centro de Ayuda · App · Web
+    </div>
+    <h1 class="font-display font-semibold text-[9vw] leading-[1.03] sm:text-[48px] mt-6 text-navy tracking-tight max-w-2xl mx-auto">
+      ¿En qué te podemos <span class="italic text-clay">ayudar</span> hoy?
+    </h1>
+    <p class="fade text-[17px] text-inksoft max-w-xl mx-auto mt-6 leading-relaxed">
+      Guías interactivas para marcar tu asistencia, enrolar tu rostro y configurar kioscos en la app.
+    </p>
+
+    <div class="fade max-w-xl mx-auto mt-9 text-left">
+      <SearchBar size="lg" placeholder="Busca: kiosko, geocerca, contraseña, enrolamiento…" />
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 pb-24">
+    <div class="reveal flex items-baseline justify-between gap-4 mb-6">
+      <h2 class="font-display font-semibold text-2xl text-navy">Explora por categoría</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {
+        CATEGORIES.map((c) => {
+          const Icon = (icons as Record<string, any>)[c.icon] ?? icons.FileText;
+          return (
+            <a href={categoryHref(c)} class="help-card reveal-card p-6 flex flex-col">
+              <div class="w-11 h-11 rounded-xl bg-bluetint text-navy flex items-center justify-center mb-4">
+                <Icon size={22} />
+              </div>
+              <b class="font-display font-semibold text-[16.5px] text-navy mb-1.5">{c.title}</b>
+              <span class="text-[13.5px] text-inksoft leading-relaxed flex-1">{c.description}</span>
+              <span class="text-xs font-mono text-inksoft/70 mt-4">
+                {ARTICLES.filter((a) => a.categorySlug === c.slug).length} artículo(s)
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 pb-24">
+    <div class="reveal flex items-baseline justify-between gap-4 mb-6">
+      <h2 class="font-display font-semibold text-2xl text-navy">Artículos populares</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {
+        popular.map((a) => (
+          <HelpCard href={articleHref(a)} title={a.title} description={a.excerpt} icon={a.icon} readTime={a.readTime} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 pb-24">
+    <div class="reveal flex items-baseline justify-between gap-4 mb-2">
+      <h2 class="font-display font-semibold text-2xl text-navy">Preguntas frecuentes</h2>
+    </div>
+    <Accordion items={faqs} />
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 pb-24">
+    <div class="reveal bg-navy rounded-3xl px-8 py-12 sm:px-14 sm:py-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+      <div>
+        <div class="inline-flex items-center gap-2 text-white/80 font-mono text-[11px] uppercase tracking-wider mb-3">
+          <LifeBuoy size={14} /> Soporte técnico
+        </div>
+        <h3 class="font-display font-semibold text-2xl sm:text-3xl text-white mb-2">¿No encontraste lo que buscabas?</h3>
+        <p class="text-[#D9E4FA] max-w-md text-[14.5px] leading-relaxed">
+          Escríbele al equipo de soporte de Nomenex y te ayudamos directamente con tu caso.
+        </p>
+      </div>
+      <a
+        href="/contacto/"
+        class="inline-flex items-center gap-2 bg-white text-navy font-bold rounded-full px-6 py-3.5 hover:bg-bluetint transition-colors shrink-0"
+      >
+        <Mail size={17} /> Contactar a soporte
+      </a>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,32 @@
+---
+import { ChevronDown } from "@lucide/astro";
+
+interface Item {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="reveal">
+  {
+    items.map((item) => (
+      <div data-accordion-item class="accordion-item">
+        <button type="button" data-accordion-trigger aria-expanded="false" class="accordion-trigger">
+          <span>{item.question}</span>
+          <ChevronDown size={18} class="chev" />
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p class="pb-5 text-sm text-inksoft leading-relaxed pr-8">{item.answer}</p>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

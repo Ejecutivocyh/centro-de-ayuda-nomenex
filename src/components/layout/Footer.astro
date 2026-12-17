@@ -1,0 +1,43 @@
+---
+import { CATEGORIES, categoryHref } from "../../data/help-content";
+---
+
+<footer class="border-t border-line mt-10">
+  <div class="max-w-6xl mx-auto px-6 pt-14 pb-10 grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr] gap-10">
+    <div>
+      <img src="/images/nomenex-logo.png" alt="Nomenex" class="h-7 w-auto mb-3" width="250" height="58" />
+      <p class="text-sm text-inksoft leading-relaxed max-w-xs">
+        Centro de Ayuda para las apps de control y asistencia de Nomenex Payrolling &amp; IT Solutions, construido
+        sobre la plataforma Rankmi.
+      </p>
+    </div>
+
+    <div>
+      <h5 class="font-bold text-[13px] uppercase tracking-wide text-ink mb-3">Categorías</h5>
+      <ul class="flex flex-col gap-2 text-sm text-inksoft">
+        {
+          CATEGORIES.map((c) => (
+            <li>
+              <a href={categoryHref(c)} class="hover:text-navy transition-colors">
+                {c.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-bold text-[13px] uppercase tracking-wide text-ink mb-3">Soporte</h5>
+      <ul class="flex flex-col gap-2 text-sm text-inksoft">
+        <li><a href="/contacto/" class="hover:text-navy transition-colors">Contacto y soporte</a></li>
+        <li><a href="mailto:soporte@nomenex.com" class="hover:text-navy transition-colors">soporte@nomenex.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 pt-6 pb-10 border-t border-line flex flex-wrap justify-between gap-2 text-xs text-inksoft/70">
+    <span>Centro de Ayuda Nomenex</span>
+    <span>Soporte técnico · Nomenex Payrolling &amp; IT Solutions</span>
+  </div>
+</footer>

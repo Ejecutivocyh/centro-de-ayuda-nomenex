@@ -1,0 +1,18 @@
+---
+interface Props {
+  num: string | number;
+  title: string;
+}
+
+const { num, title } = Astro.props;
+---
+
+<div class="step-row reveal">
+  <div class="step-num">{num}</div>
+  <div>
+    <h4 class="font-bold text-[15.5px] mb-1.5">{title}</h4>
+    <div class="text-sm text-inksoft leading-relaxed [&_b]:text-ink [&_b]:font-bold">
+      <slot />
+    </div>
+  </div>
+</div>

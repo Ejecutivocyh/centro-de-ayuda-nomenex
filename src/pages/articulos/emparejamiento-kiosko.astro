@@ -1,0 +1,102 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import StepRow from "../../components/ui/StepRow.astro";
+import TwoStateCard from "../../components/ui/TwoStateCard.astro";
+import Callout from "../../components/ui/Callout.astro";
+import TipCard from "../../components/ui/TipCard.astro";
+import KioskoSimulator from "../../components/sections/KioskoSimulator.astro";
+
+const sections = [
+  { id: "modo-kiosko", label: "Entra a Modo Kiosko" },
+  { id: "dominio", label: "Ingresa el dominio" },
+  { id: "codigo", label: "Ingresa el código" },
+  { id: "simulador", label: 'Toca "Emparejar"' },
+  { id: "listo", label: "Kiosko activo" },
+  { id: "recomendaciones", label: "Recomendaciones" },
+  { id: "fallas", label: "Si falla" },
+];
+---
+
+<ArticleLayout
+  slug="emparejamiento-kiosko"
+  sections={sections}
+  eyebrow="Guía de emparejamiento de kiosko"
+  heroTitle="Convierte un dispositivo en kiosko de marcaje en menos de un minuto."
+  heroDescription="El Modo Kiosko transforma una tablet o celular en el punto fijo donde tus compañeros registrarán entrada, salida y comida. Esta guía te lleva por el emparejamiento usando el dominio y el código que entrega el equipo de Nomenex."
+  stamps={["⏱️ 1 min aprox.", "🔑 Código proporcionado por Nomenex", "📍 Un emparejamiento por dispositivo"]}
+>
+  <section id="modo-kiosko" class="scroll-mt-24 pb-14">
+    <SectionHeading num="01" title="Abre la app y entra a Modo Kiosko" />
+    <p class="text-inksoft max-w-2xl mb-5 text-[15px] leading-relaxed">
+      Instala y abre la app <b class="text-ink">Asistencia Rankmi</b> (no la app normal de Rankmi) en el dispositivo que vas a dejar fijo como punto de
+      marcaje. En la pantalla de inicio, toca el enlace <b class="text-ink">"Modo Kiosko"</b> que aparece en la parte inferior.
+    </p>
+    <div class="field-demo mb-5">📱 Asistencia Rankmi → Modo Kiosko</div>
+    <Callout icon="💡">
+      <b>Nota técnica:</b> "Asistencia Rankmi" es una app distinta a la que usan tus compañeros para enrolar su rostro y marcar desde su propio celular.
+      Esta es exclusiva para el dispositivo que funcionará como kiosko fijo.
+    </Callout>
+  </section>
+
+  <section id="dominio" class="scroll-mt-24 pb-14">
+    <SectionHeading num="02" title="Ingresa el dominio de empresa" />
+    <p class="text-inksoft max-w-2xl mb-5 text-[15px] leading-relaxed">
+      En el campo <b class="text-ink">Dominio de empresa</b>, escribe el subdominio que te compartió el equipo de Nomenex (el mismo que se usa para iniciar
+      sesión en la app normal, sin espacios ni mayúsculas).
+    </p>
+    <div class="field-demo">🏢 miempresa.rankmi.com</div>
+  </section>
+
+  <section id="codigo" class="scroll-mt-24 pb-14">
+    <SectionHeading num="03" title="Ingresa el código de emparejamiento" description="En el campo Código de emparejamiento, escribe el código de 6 dígitos que te entregó Nomenex al crear el dispositivo desde la plataforma web de Rankmi." />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <TwoStateCard tone="ok" tag="Recomendado" title="Copia el código tal cual te lo compartieron">
+        El código es de un solo uso y expira después de cierto tiempo. Si pasa mucho tiempo entre que lo recibes y lo usas, pide uno nuevo a Nomenex.
+      </TwoStateCard>
+      <TwoStateCard tone="warn" tag="Atención" title="No compartas el código con nadie más">
+        Cualquier dispositivo que lo use quedará emparejado como kiosko de tu empresa. Úsalo solo en el equipo que dejarás fijo en el punto de marcaje.
+      </TwoStateCard>
+    </div>
+  </section>
+
+  <section id="simulador" class="scroll-mt-24 pb-14">
+    <SectionHeading
+      num="04"
+      title='Toca "Emparejar"'
+      description='Con ambos campos completos, toca el botón Emparejar. El dispositivo se conectará con tu empresa y, si todo es correcto, mostrará de inmediato las opciones de marcaje. Pruébalo abajo antes de hacerlo en el dispositivo real.'
+    />
+    <KioskoSimulator />
+  </section>
+
+  <section id="listo" class="scroll-mt-24 pb-14">
+    <SectionHeading num="05" title="Listo: el kiosko ya recibe marcajes" description="Al emparejar, la pantalla cambia de inmediato a la vista de marcaje: reloj en tiempo real y los botones de Entrada, Salida, Inicio/Fin de descanso e Inicio/Fin de comida. A partir de este momento, cualquier persona con el rostro enrolado y asignada a este punto puede marcar aquí." />
+    <Callout icon="✅">
+      <b>Este emparejamiento es permanente</b> mientras no se cierre sesión o se restablezca la app. No es necesario repetir el proceso cada día — el dispositivo
+      queda configurado como kiosko fijo.
+    </Callout>
+  </section>
+
+  <section id="recomendaciones" class="scroll-mt-24 pb-14">
+    <SectionHeading num="06" title="Recomendaciones para el dispositivo" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <TipCard icon="🔌" title="Mantenlo siempre conectado">Deja el dispositivo enchufado o en una base de carga. Si se apaga, nadie podrá marcar hasta que vuelva a encenderse.</TipCard>
+      <TipCard icon="📶" title="Conexión estable">Usa Wi-Fi o datos fijos en el punto de marcaje. Una conexión intermitente puede provocar marcas no registradas.</TipCard>
+      <TipCard icon="📍" title="Ubícalo en un punto fijo">Colócalo en la entrada, recepción o área común donde todos los colaboradores puedan acceder cómodamente.</TipCard>
+      <TipCard icon="🔒" title="No lo uses para otra cosa">Evita cerrar la app o navegar en el mismo dispositivo; esto puede interrumpir el Modo Kiosko sin que lo notes.</TipCard>
+    </div>
+  </section>
+
+  <section id="fallas" class="scroll-mt-24">
+    <SectionHeading num="07" title="Si el emparejamiento falla" description="Revisa estos puntos antes de contactar a soporte:" />
+    <div class="flex flex-col max-w-2xl mb-6">
+      <StepRow num="1" title="Verifica el dominio">Confirma que no tenga espacios, mayúsculas ni "https://" — solo el subdominio tal como te lo compartió Nomenex.</StepRow>
+      <StepRow num="2" title="Confirma que el código siga vigente">Los códigos de emparejamiento expiran. Si ya pasó tiempo desde que lo recibiste, pide a Nomenex que genere uno nuevo desde la plataforma.</StepRow>
+      <StepRow num="3" title="Revisa la conexión a internet">El emparejamiento requiere conexión activa en el momento de tocar "Emparejar".</StepRow>
+    </div>
+    <Callout icon="🛠️" tone="warn">
+      <b>¿Sigue sin funcionar?</b> Contacta al equipo de soporte de Nomenex indicando el nombre del dominio y, si es posible, el mensaje de error exacto que
+      muestra la pantalla.
+    </Callout>
+  </section>
+</ArticleLayout>

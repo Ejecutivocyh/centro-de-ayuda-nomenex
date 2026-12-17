@@ -1,0 +1,57 @@
+---
+import * as icons from "@lucide/astro";
+import { ArrowRight, Clock } from "@lucide/astro";
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  icon?: string;
+  readTime?: string;
+  eyebrow?: string;
+  tone?: "default" | "compact";
+}
+
+const { href, title, description, icon = "FileText", readTime, eyebrow, tone = "default" } = Astro.props;
+
+// @lucide/astro exporta cada ícono como componente nombrado; como el nombre
+// llega como string desde los datos, lo resolvemos dinámicamente y caemos
+// a FileText si no existe (evita que un typo en help-content.ts rompa el build).
+const IconComponent = (icons as Record<string, any>)[icon] ?? icons.FileText;
+const isCompact = tone === "compact";
+---
+
+<a href={href} class:list={["help-card reveal-card flex flex-col", isCompact ? "p-5" : "p-7"]}>
+  <div
+    class:list={[
+      "flex items-center justify-center rounded-xl bg-bluetint text-navy",
+      isCompact ? "w-9 h-9 mb-3" : "w-11 h-11 mb-4",
+    ]}
+  >
+    <IconComponent size={isCompact ? 18 : 22} />
+  </div>
+
+  {eyebrow && <span class="font-mono text-[11px] uppercase tracking-wider text-clay font-semibold mb-1.5">{eyebrow}</span>}
+
+  <h3 class:list={["font-display font-semibold text-navy mb-1.5", isCompact ? "text-[16px]" : "text-[19px]"]}>
+    {title}
+  </h3>
+  <p class:list={["text-inksoft leading-relaxed flex-1", isCompact ? "text-[13px]" : "text-[14.5px]"]}>
+    {description}
+  </p>
+
+  <div class="flex items-center justify-between mt-4 pt-4 border-t border-line">
+    {
+      readTime ? (
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-inksoft">
+          <Clock size={13} /> {readTime}
+        </span>
+      ) : (
+        <span />
+      )
+    }
+    <span class="inline-flex items-center gap-1 text-sm font-bold text-navy">
+      Leer <ArrowRight size={15} />
+    </span>
+  </div>
+</a>

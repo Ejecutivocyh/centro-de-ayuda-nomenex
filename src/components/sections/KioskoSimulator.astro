@@ -1,0 +1,162 @@
+---
+// Simulador de emparejamiento de kiosko, tomado de
+// manual-emparejamiento-kiosko.html.
+---
+
+<div class="sim-wrap not-prose">
+  <div class="phone-shell" data-phone-entrance>
+    <div class="phone-glass">
+      <div class="h-5 flex items-center justify-center"><div class="phone-notch-bar"></div></div>
+      <div class="phone-top"><b id="kio-phone-title" class="text-[13px] text-navy">Modo Kiosko</b></div>
+
+      <div class="kiosk-body" id="kio-form">
+        <div class="kiosk-label">Dominio de empresa</div>
+        <input class="kiosk-input" id="kio-domain-input" placeholder="miempresa.rankmi.com" readonly />
+
+        <div class="kiosk-label">Código de emparejamiento</div>
+        <input class="kiosk-input code" id="kio-code-input" placeholder="000000" readonly />
+        <div class="kiosk-hint" id="kio-hint">Ingresa el dominio y el código que te compartió Nomenex.</div>
+
+        <button type="button" class="action-btn mt-4" id="kio-pair-btn" disabled>🔗 Emparejar</button>
+        <button type="button" class="kiosk-cancel" id="kio-cancel-btn">Cancelar</button>
+      </div>
+
+      <div class="kiosk-paired hidden" id="kio-paired">
+        <div class="kiosk-clock-id">Prueba-001</div>
+        <div class="kiosk-clock" id="kio-clock">00:00:00</div>
+        <div class="kiosk-select">Selecciona tu tipo de marca</div>
+        <div class="mark-grid">
+          <div class="mark-btn">Entrada</div>
+          <div class="mark-btn">Salida</div>
+          <div class="mark-btn">Inicio descanso</div>
+          <div class="mark-btn">Fin descanso</div>
+          <div class="mark-btn">Inicio comida</div>
+          <div class="mark-btn">Fin comida</div>
+        </div>
+        <div class="kiosk-rankmi">◆ rankmi</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="status-track" id="kio-status-list"></div>
+    <div class="sim-foot">
+      <button type="button" class="ghost-btn" id="kio-fill-btn">✍️ Llenar siguiente campo</button>
+      <button type="button" class="reset-link" id="kio-reset-link">↺ Reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const track = [
+    { name: "Dominio ingresado", doneMeta: "miempresa.rankmi.com", pendingMeta: "Escribe el subdominio proporcionado por Nomenex" },
+    { name: "Código ingresado", doneMeta: "Código de 6 dígitos listo", pendingMeta: "Escribe el código de emparejamiento" },
+    { name: "Emparejando…", doneMeta: "Conectado con tu empresa", pendingMeta: 'Se conecta al tocar "Emparejar"' },
+    { name: "Kiosko emparejado", doneMeta: "Listo para recibir marcajes", pendingMeta: "Aparecen los botones de marcaje" },
+  ];
+
+  let domainFilled = false;
+  let codeFilled = false;
+  let paired = false;
+  let clockTimer: ReturnType<typeof setInterval> | null = null;
+
+  const domainInput = document.getElementById("kio-domain-input") as HTMLInputElement;
+  const codeInput = document.getElementById("kio-code-input") as HTMLInputElement;
+  const pairBtn = document.getElementById("kio-pair-btn") as HTMLButtonElement;
+  const fillBtn = document.getElementById("kio-fill-btn") as HTMLButtonElement;
+  const hint = document.getElementById("kio-hint")!;
+  const kioskForm = document.getElementById("kio-form")!;
+  const kioskPaired = document.getElementById("kio-paired")!;
+  const phoneTitle = document.getElementById("kio-phone-title")!;
+  const cancelBtn = document.getElementById("kio-cancel-btn")!;
+  const resetLink = document.getElementById("kio-reset-link")!;
+  const list = document.getElementById("kio-status-list")!;
+
+  function render() {
+    domainInput.value = domainFilled ? "miempresa.rankmi.com" : "";
+    domainInput.classList.toggle("filled", domainFilled);
+
+    codeInput.value = codeFilled ? "482917" : "";
+    codeInput.classList.toggle("filled", codeFilled);
+
+    if (paired) {
+      kioskForm.classList.add("hidden");
+      kioskPaired.classList.remove("hidden");
+      kioskPaired.classList.add("flex");
+      phoneTitle.textContent = "Kiosko activo";
+      fillBtn.disabled = true;
+      fillBtn.textContent = "✓ Emparejamiento listo";
+      startClock();
+    } else {
+      kioskForm.classList.remove("hidden");
+      kioskPaired.classList.add("hidden");
+      kioskPaired.classList.remove("flex");
+      phoneTitle.textContent = "Modo Kiosko";
+      stopClock();
+      pairBtn.disabled = !(domainFilled && codeFilled);
+      fillBtn.disabled = domainFilled && codeFilled;
+      fillBtn.textContent = "✍️ Llenar siguiente campo";
+
+      if (!domainFilled) hint.textContent = "Ingresa el dominio y el código que te compartió Nomenex.";
+      else if (!codeFilled) hint.textContent = "Ahora ingresa el código de emparejamiento de 6 dígitos.";
+      else hint.textContent = 'Todo listo — toca "Emparejar" para continuar.';
+    }
+
+    list.innerHTML = "";
+    const states = [domainFilled || codeFilled || paired, codeFilled || paired, paired, paired];
+    track.forEach((t, i) => {
+      const isDone = states[i];
+      const isCurrent = !isDone && (i === 0 || states[i - 1]);
+      const meta = isDone ? t.doneMeta : t.pendingMeta;
+      const badge = isDone ? "Hecho" : isCurrent ? "Ahora" : "Pendiente";
+      const row = document.createElement("div");
+      row.className = "sitem" + (isDone ? " done" : isCurrent ? " current" : "");
+      row.innerHTML = `
+        <div class="sicon">${isDone ? "✓" : i + 1}</div>
+        <div><div class="sname font-bold text-[14px]">${t.name}</div><div class="smeta text-[12.5px] text-inksoft mt-0.5">${meta}</div></div>
+        <div class="sbadge">${badge}</div>`;
+      list.appendChild(row);
+    });
+  }
+
+  fillBtn.addEventListener("click", () => {
+    if (!domainFilled) domainFilled = true;
+    else if (!codeFilled) codeFilled = true;
+    render();
+  });
+
+  pairBtn.addEventListener("click", () => {
+    if (domainFilled && codeFilled && !paired) {
+      paired = true;
+      render();
+    }
+  });
+
+  function startClock() {
+    stopClock();
+    const el = document.getElementById("kio-clock")!;
+    const tick = () => {
+      el.textContent = new Date().toLocaleTimeString("es-MX", { hour12: false });
+    };
+    tick();
+    clockTimer = setInterval(tick, 1000);
+  }
+  function stopClock() {
+    if (clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+  }
+
+  function resetSim() {
+    domainFilled = false;
+    codeFilled = false;
+    paired = false;
+    render();
+  }
+
+  cancelBtn.addEventListener("click", resetSim);
+  resetLink.addEventListener("click", resetSim);
+
+  render();
+</script>

@@ -1,0 +1,128 @@
+---
+// Simulador de marcaje de los 4 registros del día, tomado de
+// rankmi-tempo-landing.html.
+---
+
+<div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 items-start not-prose">
+  <div class="phone-shell sticky top-24 mx-auto lg:mx-0" data-phone-entrance>
+    <div class="phone-glass">
+      <div class="h-6 flex items-center justify-center"><div class="phone-notch-bar"></div></div>
+      <div class="bg-gradient-to-r from-sky via-clay to-pink px-4 py-3.5 text-white">
+        <b class="text-[13px] tracking-wide">Rankmi · Gestión de asistencia</b>
+      </div>
+      <div class="mx-3.5 my-3.5 bg-[#F7F8F6] rounded-2xl p-4 flex-1">
+        <div class="text-[11px] uppercase tracking-wider text-[#8B978F] font-bold mb-2.5">Tipo de registro</div>
+        <div class="flex items-center gap-2.5 mb-3.5">
+          <div id="reg-cur-icon" class="w-9 h-9 rounded-[10px] bg-bluetint flex items-center justify-center text-lg">🚪</div>
+          <div>
+            <b id="reg-cur-label" class="block text-[14.5px]">Entrada</b>
+            <span id="reg-cur-sub" class="text-xs text-inksoft">Pendiente por marcar</span>
+          </div>
+        </div>
+        <button type="button" id="reg-mark-btn" class="action-btn !bg-blue hover:!bg-navy">🕓 Marcar registro</button>
+        <div class="progress-track mt-3.5"><div id="reg-progress-fill" class="progress-fill"></div></div>
+        <div id="reg-progress-txt" class="text-xs text-inksoft text-center mt-2"><b class="text-navy">0/4</b> registros realizados</div>
+      </div>
+      <div id="reg-toast" class="sim-toast">✅ Registro guardado correctamente</div>
+      <div class="flex justify-around py-2.5 pb-3.5 border-t border-[#ECEEEA] text-[10px] text-[#9AA39E] font-semibold">
+        <div class="flex flex-col items-center gap-0.5 text-navy">🏠<span>Inicio</span></div>
+        <div class="flex flex-col items-center gap-0.5">👤<span>Perfil</span></div>
+        <div class="flex flex-col items-center gap-0.5">➕<span>Widgets</span></div>
+        <div class="flex flex-col items-center gap-0.5">☰<span>Menú</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div id="reg-queue-list" class="flex flex-col divide-y divide-line border-t border-line"></div>
+    <button type="button" id="reg-reset-btn" class="mt-6 text-sm text-inksoft underline hover:text-navy transition-colors">
+      ↺ Reiniciar simulación
+    </button>
+  </div>
+</div>
+
+<script>
+  import { bumpScale, flashToast, tweenProgress } from "../../scripts/animations";
+
+  const steps = [
+    { label: "Entrada", icon: "🚪" },
+    { label: "Inicio de comida", icon: "🍎" },
+    { label: "Fin de comida", icon: "🍽️" },
+    { label: "Salida", icon: "🏠" },
+  ];
+  let idx = 0;
+  let times: (Date | null)[] = [null, null, null, null];
+
+  const queueEl = document.getElementById("reg-queue-list")!;
+  const progressTxt = document.getElementById("reg-progress-txt")!;
+  const btn = document.getElementById("reg-mark-btn") as HTMLButtonElement;
+  const curIcon = document.getElementById("reg-cur-icon")!;
+  const curLabel = document.getElementById("reg-cur-label")!;
+  const curSub = document.getElementById("reg-cur-sub")!;
+  const phoneEl = document.querySelector("[data-phone-entrance]");
+  const toast = document.getElementById("reg-toast")!;
+  const progressFill = document.getElementById("reg-progress-fill")!;
+
+  function fmtTime(d: Date) {
+    return d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  }
+
+  function render() {
+    queueEl.innerHTML = "";
+    steps.forEach((s, i) => {
+      const state = i < idx ? "done" : i === idx ? "current" : "pending";
+      const time = times[i];
+      const meta =
+        state === "done" && time
+          ? "Registrado a las " + fmtTime(time)
+          : state === "current"
+            ? 'Toca "Marcar registro" en el teléfono'
+            : "En espera";
+      const badgeTxt = state === "done" ? "Hecho" : state === "current" ? "Ahora" : "Pendiente";
+      const row = document.createElement("div");
+      row.className = "sitem";
+      row.classList.add(state === "done" ? "done" : state === "current" ? "current" : "pending");
+      row.innerHTML = `
+        <div class="sicon">${state === "done" ? "✓" : s.icon}</div>
+        <div><div class="sname font-bold text-[14.5px]">${s.label}</div><div class="smeta text-[12.5px] text-inksoft mt-0.5">${meta}</div></div>
+        <div class="sbadge">${badgeTxt}</div>`;
+      queueEl.appendChild(row);
+    });
+
+    tweenProgress(progressFill, Math.min(idx, 4) / 4 * 100);
+
+    if (idx >= steps.length) {
+      curIcon.textContent = "🎉";
+      curLabel.textContent = "Jornada completa";
+      curSub.textContent = "Ya marcaste los 4 registros";
+      btn.disabled = true;
+      btn.textContent = "✓ Sin pendientes";
+      progressTxt.innerHTML = '<b class="text-navy">4/4</b> registros realizados';
+    } else {
+      const s = steps[idx];
+      curIcon.textContent = s.icon;
+      curLabel.textContent = s.label;
+      curSub.textContent = "Pendiente por marcar";
+      btn.disabled = false;
+      btn.textContent = "🕓 Marcar registro";
+      progressTxt.innerHTML = `<b class="text-navy">${idx}</b>/4 registros realizados`;
+    }
+  }
+
+  btn.addEventListener("click", () => {
+    if (idx >= steps.length) return;
+    times[idx] = new Date();
+    idx++;
+    render();
+    bumpScale(phoneEl);
+    flashToast(toast);
+  });
+
+  document.getElementById("reg-reset-btn")!.addEventListener("click", () => {
+    idx = 0;
+    times = [null, null, null, null];
+    render();
+  });
+
+  render();
+</script>

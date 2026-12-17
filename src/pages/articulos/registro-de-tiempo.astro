@@ -1,0 +1,72 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import StepRow from "../../components/ui/StepRow.astro";
+import TipCard from "../../components/ui/TipCard.astro";
+import RegistroSimulator from "../../components/sections/RegistroSimulator.astro";
+
+const sections = [
+  { id: "descarga", label: "Descarga la app" },
+  { id: "sesion", label: "Inicia sesión" },
+  { id: "simulador", label: "Marca tus registros" },
+  { id: "tips", label: "Recomendaciones" },
+];
+---
+
+<ArticleLayout
+  slug="registro-de-tiempo"
+  sections={sections}
+  eyebrow="Guía interactiva · App Rankmi"
+  heroTitle="Registra tu jornada sin perderte en el camino."
+  heroDescription="Descarga la app, inicia sesión y simula tú mismo los cuatro registros del día — entrada, inicio y fin de comida, y salida — antes de hacerlo en tu teléfono real."
+  stamps={["📱 3 min de lectura", "🕓 4 registros por jornada", "✅ Simulador incluido"]}
+>
+  <section id="descarga" class="scroll-mt-24 pb-20">
+    <SectionHeading num="01" title="Descarga la app" description="Busca “Rankmi” en la tienda que corresponda a tu sistema operativo e instálala." />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="help-card reveal-card text-center p-7">
+        <span class="text-3xl block mb-3">🍎</span>
+        <b class="block text-[15px] mb-1">iPhone</b>
+        <span class="text-sm text-inksoft">App Store</span>
+      </div>
+      <div class="help-card reveal-card text-center p-7">
+        <span class="text-3xl block mb-3">🤖</span>
+        <b class="block text-[15px] mb-1">Android</b>
+        <span class="text-sm text-inksoft">Play Store</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="sesion" class="scroll-mt-24 pb-20">
+    <SectionHeading num="02" title="Inicia sesión" description="Abre la app y completa estos tres campos, en este orden:" />
+    <div class="flex flex-col max-w-2xl">
+      <StepRow num="1" title="Dominio de empresa">
+        Escribe el dominio asignado por tu empresa y toca <b>Continuar</b>.
+        <div class="field-demo mt-3">🏢 miempresa.rankmi.com</div>
+      </StepRow>
+      <StepRow num="2" title="Usuario">Ingresa el usuario que te entregó tu área de Recursos Humanos.</StepRow>
+      <StepRow num="3" title="Contraseña e ingresar">
+        Escribe tu contraseña y toca <b>Ingresar</b>. Si la olvidaste, usa el enlace "¿Olvidaste tu contraseña?" en la misma pantalla.
+      </StepRow>
+    </div>
+  </section>
+
+  <section id="simulador" class="scroll-mt-24 pb-20">
+    <SectionHeading
+      num="03"
+      title="Marca tus registros"
+      description={`Los cuatro registros de un día normal siguen siempre el mismo gesto: tocar "Marcar registro". Pruébalo abajo — el teléfono responde igual que la app real.`}
+    />
+    <RegistroSimulator />
+  </section>
+
+  <section id="tips" class="scroll-mt-24">
+    <SectionHeading num="04" title="Recomendaciones" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <TipCard icon="🔔" title="Respeta el orden">Los registros se habilitan en secuencia: entrada → inicio de comida → fin de comida → salida.</TipCard>
+      <TipCard icon="📶" title="Verifica tu conexión">Necesitas datos móviles o Wi-Fi activos al momento de marcar.</TipCard>
+      <TipCard icon="📍" title="Permite la ubicación">Algunas empresas validan el marcaje por geolocalización; acepta el permiso si la app lo solicita.</TipCard>
+      <TipCard icon="🕓" title="Marca en el momento">La hora que queda registrada es la del instante en que tocas el botón, no la programes de antemano.</TipCard>
+    </div>
+  </section>
+</ArticleLayout>
