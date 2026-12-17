@@ -19,7 +19,7 @@ const siblings = getArticlesByCategory(categorySlug).filter((a) => a.slug !== cu
 
 <aside class="hidden lg:block sticky top-24 self-start w-64 shrink-0">
   <div class="mb-8">
-    <p class="font-mono text-[11px] uppercase tracking-wider text-inksoft/70 font-semibold mb-3">En este artículo</p>
+    <p class="font-mono text-[12.5px] uppercase tracking-wider text-inksoft/70 font-semibold mb-3">En este artículo</p>
     <nav class="flex flex-col gap-2.5 border-l border-line pl-4">
       {
         sections.map((s) => (
@@ -34,7 +34,7 @@ const siblings = getArticlesByCategory(categorySlug).filter((a) => a.slug !== cu
   {
     siblings.length > 0 && category && (
       <div>
-        <p class="font-mono text-[11px] uppercase tracking-wider text-inksoft/70 font-semibold mb-3">
+        <p class="font-mono text-[12.5px] uppercase tracking-wider text-inksoft/70 font-semibold mb-3">
           Más de {category.title}
         </p>
         <nav class="flex flex-col gap-2.5">
