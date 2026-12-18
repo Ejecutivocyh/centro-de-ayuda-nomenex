@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ayuda.nomenex.mx/sitemap.xml
+Sitemap: https://centro-de-ayuda-nomenex.vercel.app/sitemap.xml
